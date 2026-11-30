@@ -1,4 +1,4 @@
-// Genera los iconos (PNG) a partir del escudo oficial del Seminario, sobre beige claro liso:  node scripts/generar_iconos.js
+// Genera los iconos (PNG) a partir del escudo oficial del Seminario, sobre fondo crema liso:  node scripts/generar_iconos.js
 // Necesita Playwright con Chromium. Fuente: scripts/escudo-seminario.png (logo oficial completo, con fondo transparente).
 // Las apps se distinguen por la insignia granate de la esquina: ninguna en Seminarium, libro en Liturgia,
 // camino en Trayectos. Si algún día hay el escudo en SVG o en más resolución, basta con cambiar ese fichero.
@@ -22,11 +22,11 @@ function html(lado, mascara) {
   const conInsignia = INSIGNIA && lado >= 64, insLado = lado * (mascara ? 0.2 : 0.27);
   const ins = conInsignia ? `<div class="ins"><svg viewBox="0 0 24 24">${DIBUJO[INSIGNIA]}</svg></div>` : "";
   return `<!doctype html><style>html,body{margin:0;background:transparent}
-  .ic{position:relative;width:${lado}px;height:${lado}px;border-radius:${radio}px;overflow:hidden;background:#f5ecd9;
+  .ic{position:relative;width:${lado}px;height:${lado}px;border-radius:${radio}px;overflow:hidden;background:#fdf5e1;
     display:grid;place-items:center}
   .ic img{height:${lado * alto}px;width:auto;margin-left:${conInsignia && !mascara ? -lado * 0.06 : 0}px}
   .ins{position:absolute;right:${lado * (mascara ? 0.2 : 0.06)}px;bottom:${lado * (mascara ? 0.2 : 0.06)}px;width:${insLado}px;height:${insLado}px;
-    border-radius:50%;background:#7b1e2b;display:grid;place-items:center;box-shadow:0 0 0 ${lado * 0.018}px #f5ecd9}
+    border-radius:50%;background:#7b1e2b;display:grid;place-items:center;box-shadow:0 0 0 ${lado * 0.018}px #fdf5e1}
   .ins svg{width:60%;height:60%;fill:none;stroke:#e9c46a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   </style><div class="ic"><img src="${escudo}">${ins}</div>`;
 }
