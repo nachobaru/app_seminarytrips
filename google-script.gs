@@ -68,7 +68,7 @@ function escribirHoja(nombre, h) {
   hoja.getRange(2, 1, hoja.getMaxRows() - 1, hoja.getMaxColumns()).clearContent();
 
   hoja.getRange(1, 1, 1, columnas).setValues([h.cabecera])
-    .setFontWeight("bold").setFontColor("#ffffff").setBackground("#1f62d1");
+    .setFontWeight("bold").setFontColor("#ffffff").setBackground("#7b1e2b");
   hoja.setFrozenRows(1);
   h.formatos.forEach((f, i) => hoja.getRange(2, i + 1, hoja.getMaxRows() - 1, 1).setNumberFormat(f));
   if (filas.length) hoja.getRange(2, 1, filas.length, columnas).setValues(filas);

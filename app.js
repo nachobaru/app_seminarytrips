@@ -744,13 +744,13 @@ function aplicarTema() {
   const elegido = document.documentElement.dataset.tema; // "claro", "oscuro" o sin elegir (sigue al móvil)
   const efectivo = elegido || (temaOscuroMovil.matches ? "oscuro" : "claro");
   document.documentElement.dataset.temaEfectivo = efectivo;
-  document.querySelector('meta[name="theme-color"]').content = efectivo === "oscuro" ? "#0d121b" : "#f3f6fb";
+  document.querySelector('meta[name="theme-color"]').content = efectivo === "oscuro" ? "#4a1019" : "#7b1e2b";
   $("#btn-tema").setAttribute("aria-label", efectivo === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
 }
 $("#btn-tema").addEventListener("click", () => {
   const nuevo = document.documentElement.dataset.temaEfectivo === "oscuro" ? "claro" : "oscuro";
   document.documentElement.dataset.tema = nuevo;
-  try { localStorage.setItem("kilometraje.tema", nuevo); } catch (e) {}
+  try { localStorage.setItem("seminarium.tema", nuevo); localStorage.setItem("kilometraje.tema", nuevo); } catch (e) {} // seminarium.tema: común a las apps
   // Durante un instante, los colores se funden en lugar de saltar
   document.documentElement.classList.add("cambiando-tema");
   clearTimeout(aplicarTema.fin);
