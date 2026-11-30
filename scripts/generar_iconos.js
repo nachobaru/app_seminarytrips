@@ -1,5 +1,5 @@
-// Genera los iconos (PNG) a partir del escudo oficial del Seminario:  node scripts/generar_iconos.js
-// Necesita Playwright con Chromium. Fuente: scripts/escudo-seminario.png (escudo oficial a 1000 px, con fondo transparente).
+// Genera los iconos (PNG) a partir del escudo del Seminario (sin capelo ni cordones), sobre granate liso:  node scripts/generar_iconos.js
+// Necesita Playwright con Chromium. Fuente: scripts/escudo-seminario.png (escudo central del logo oficial, con fondo transparente).
 // Las apps se distinguen por la insignia granate de la esquina: ninguna en Seminarium, libro en Liturgia,
 // camino en Trayectos. Si algún día hay el escudo en SVG o en más resolución, basta con cambiar ese fichero.
 const { chromium } = require("playwright");
@@ -17,20 +17,17 @@ const DIBUJO = {
 };
 
 function html(lado, mascara) {
-  const pad = mascara ? 0.2 : 0.11, radio = mascara ? 0 : lado * 0.22;
-  const conInsignia = INSIGNIA && lado >= 64, insLado = lado * (mascara ? 0.22 : 0.26);
+  const alto = mascara ? 0.56 : 0.74;   // alto del escudo respecto al icono (la versión maskable deja la zona segura)
+  const radio = mascara ? 0 : lado * 0.22;
+  const conInsignia = INSIGNIA && lado >= 64, insLado = lado * (mascara ? 0.2 : 0.27);
   const ins = conInsignia ? `<div class="ins"><svg viewBox="0 0 24 24">${DIBUJO[INSIGNIA]}</svg></div>` : "";
   return `<!doctype html><style>html,body{margin:0;background:transparent}
-  .ic{position:relative;width:${lado}px;height:${lado}px;border-radius:${radio}px;overflow:hidden;
-    background:radial-gradient(circle at 50% 42%, #fffdf7 0%, #f7f0e1 60%, #eadfc6 100%)}
-  .ic::after{content:"";position:absolute;inset:${lado * 0.035}px;border-radius:${Math.max(radio - lado * 0.035, 0)}px;
-    box-shadow:inset 0 0 0 ${Math.max(1, lado * 0.012)}px #b48a3c;display:${mascara || lado < 64 ? "none" : "block"}}
-  .ic img{position:absolute;left:${lado * pad}px;top:${lado * pad * 0.85}px;width:${lado * (1 - 2 * pad)}px;height:${lado * (1 - 2 * pad)}px;
-    object-fit:contain;filter:drop-shadow(0 ${lado * 0.01}px ${lado * 0.02}px rgba(60,40,20,.25))}
-  .ins{position:absolute;right:${lado * (mascara ? 0.18 : 0.065)}px;bottom:${lado * (mascara ? 0.18 : 0.065)}px;width:${insLado}px;height:${insLado}px;
-    border-radius:50%;background:linear-gradient(135deg,#8a2433,#5d1420);display:grid;place-items:center;
-    box-shadow:0 0 0 ${lado * 0.014}px #f7f0e1, 0 0 0 ${lado * 0.024}px #b48a3c}
-  .ins svg{width:62%;height:62%;fill:none;stroke:#e7c983;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ic{position:relative;width:${lado}px;height:${lado}px;border-radius:${radio}px;overflow:hidden;background:#7b1e2b;
+    display:grid;place-items:center}
+  .ic img{height:${lado * alto}px;width:auto;margin-left:${conInsignia && !mascara ? -lado * 0.06 : 0}px}
+  .ins{position:absolute;right:${lado * (mascara ? 0.2 : 0.06)}px;bottom:${lado * (mascara ? 0.2 : 0.06)}px;width:${insLado}px;height:${insLado}px;
+    border-radius:50%;background:#e9c46a;display:grid;place-items:center;box-shadow:0 0 0 ${lado * 0.018}px #7b1e2b}
+  .ins svg{width:60%;height:60%;fill:none;stroke:#7b1e2b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   </style><div class="ic"><img src="${escudo}">${ins}</div>`;
 }
 
