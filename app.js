@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   Semi Trips — viajes pastorales
+   Trayectos — viajes pastorales
    Los datos se guardan en el móvil (localStorage) y, si se conecta,
    en una hoja de Google Sheets (nube.js).
    ========================================================= */
@@ -735,7 +735,7 @@ function excelDeDatos() {
 }
 
 $("#btn-excel").addEventListener("click", () =>
-  compartir([new File([excelDeDatos()], `Kilometraje-${hoy()}.xlsx`, { type: TIPO_XLSX })], "Semi Trips"));
+  compartir([new File([excelDeDatos()], `Kilometraje-${hoy()}.xlsx`, { type: TIPO_XLSX })], "Trayectos"));
 
 /* ---------- Modo claro / oscuro ---------- */
 

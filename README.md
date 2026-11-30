@@ -1,4 +1,6 @@
-# Semi Trips · viajes pastorales
+# Trayectos · viajes pastorales
+
+Antes se llamaba *Semi Trips*. Forma parte de **Seminarium** (https://nachobaru.github.io/); su dirección y sus datos guardados no cambian.
 
 Aplicación para el móvil (Android) que lleva la cuenta de los viajes pastorales y de lo que te debe el seminario por la gasolina: **kilómetros × 0,30 €**.
 
