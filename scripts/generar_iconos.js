@@ -1,5 +1,5 @@
-// Genera los iconos (PNG) a partir del escudo del Seminario (sin capelo ni cordones), sobre granate liso:  node scripts/generar_iconos.js
-// Necesita Playwright con Chromium. Fuente: scripts/escudo-seminario.png (escudo central del logo oficial, con fondo transparente).
+// Genera los iconos (PNG) a partir del escudo oficial del Seminario, sobre granate liso:  node scripts/generar_iconos.js
+// Necesita Playwright con Chromium. Fuente: scripts/escudo-seminario.png (logo oficial completo, con fondo transparente).
 // Las apps se distinguen por la insignia granate de la esquina: ninguna en Seminarium, libro en Liturgia,
 // camino en Trayectos. Si algún día hay el escudo en SVG o en más resolución, basta con cambiar ese fichero.
 const { chromium } = require("playwright");
@@ -17,7 +17,7 @@ const DIBUJO = {
 };
 
 function html(lado, mascara) {
-  const alto = mascara ? 0.56 : 0.74;   // alto del escudo respecto al icono (la versión maskable deja la zona segura)
+  const alto = mascara ? 0.6 : 0.8;    // alto del escudo respecto al icono (la versión maskable deja la zona segura)
   const radio = mascara ? 0 : lado * 0.22;
   const conInsignia = INSIGNIA && lado >= 64, insLado = lado * (mascara ? 0.2 : 0.27);
   const ins = conInsignia ? `<div class="ins"><svg viewBox="0 0 24 24">${DIBUJO[INSIGNIA]}</svg></div>` : "";
