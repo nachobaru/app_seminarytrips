@@ -1,6 +1,6 @@
 {
-  "name": "Semi Trips — viajes pastorales",
-  "short_name": "Semi Trips",
+  "name": "Trayectos — viajes pastorales",
+  "short_name": "Trayectos",
   "description": "Registra tus viajes pastorales y pide el pago de la gasolina.",
   "lang": "es",
   "start_url": "./",
