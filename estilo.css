@@ -1,42 +1,42 @@
 :root {
-  --fondo: #f3f6fb;
-  --superficie: #ffffff;
-  --tinta: #172033;
-  --suave: #5a6579;
-  --linea: #e0e6f0;
-  --acento: #1f62d1;
-  --acento-osc: #143f91;
-  --acento-claro: #e7effc;
-  --boton: #1f62d1;
-  --grad-1: #2b72e0;
-  --grad-2: #163f8f;
-  --sol: #f4c34f;
-  --sol-claro: #fdf1cf;
-  --aviso-tinta: #8a6200;
+  --fondo: #f7f2e8;
+  --superficie: #fffdf9;
+  --tinta: #2a2420;
+  --suave: #7b6f64;
+  --linea: #e7dccb;
+  --acento: #7b1e2b;
+  --acento-osc: #5d1420;
+  --acento-claro: #f6e9e4;
+  --boton: #7b1e2b;
+  --grad-1: #8a2433;
+  --grad-2: #5d1420;
+  --sol: #d9b56a;
+  --sol-claro: #f3e7c8;
+  --aviso-tinta: #6b5116;
   --error-fondo: #fbe4df;
   --peligro: #b9402e;
-  --sombra: 0 1px 2px rgb(0 0 0 / .05), 0 4px 16px rgb(20 40 90 / .07);
-  --sombra-acento: rgb(20 63 145 / .28);
-  --velo: rgb(10 16 30 / .45);
+  --sombra: 0 1px 2px rgb(60 40 20 / .06), 0 4px 16px rgb(60 40 20 / .07);
+  --sombra-acento: rgb(93 20 32 / .28);
+  --velo: rgb(30 15 10 / .45);
   color-scheme: light;
   --radio: 18px;
 }
 /* Tema oscuro: automático según el móvil, salvo que se elija otro con el botón */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema=claro]) {
-  --fondo: #0d121b;
-  --superficie: #161d2a;
-  --tinta: #e5ebf5;
-  --suave: #98a3b8;
-  --linea: #253046;
-  --acento: #5b9bf6;
-  --acento-osc: #1d4a9c;
-  --acento-claro: #1a2742;
-  --boton: #2f6ad6;
-  --grad-1: #2a63c4;
-  --grad-2: #15336e;
-  --sol-claro: #3a3220;
-  --aviso-tinta: #f4c34f;
+  --fondo: #17110f;
+  --superficie: #221a17;
+  --tinta: #efe6da;
+  --suave: #b3a493;
+  --linea: #3a2e28;
+  --acento: #e08a97;
+  --acento-osc: #7b1e2b;
+  --acento-claro: #3a2024;
+  --boton: #8a2433;
+  --grad-1: #7b1e2b;
+  --grad-2: #4a1019;
+  --sol-claro: #3a2f1c;
+  --aviso-tinta: #e6cf95;
   --error-fondo: #3a201b;
   --peligro: #ec7a64;
   --sombra: none;
@@ -46,19 +46,19 @@
   }
 }
 :root[data-tema=oscuro] {
-  --fondo: #0d121b;
-  --superficie: #161d2a;
-  --tinta: #e5ebf5;
-  --suave: #98a3b8;
-  --linea: #253046;
-  --acento: #5b9bf6;
-  --acento-osc: #1d4a9c;
-  --acento-claro: #1a2742;
-  --boton: #2f6ad6;
-  --grad-1: #2a63c4;
-  --grad-2: #15336e;
-  --sol-claro: #3a3220;
-  --aviso-tinta: #f4c34f;
+  --fondo: #17110f;
+  --superficie: #221a17;
+  --tinta: #efe6da;
+  --suave: #b3a493;
+  --linea: #3a2e28;
+  --acento: #e08a97;
+  --acento-osc: #7b1e2b;
+  --acento-claro: #3a2024;
+  --boton: #8a2433;
+  --grad-1: #7b1e2b;
+  --grad-2: #4a1019;
+  --sol-claro: #3a2f1c;
+  --aviso-tinta: #e6cf95;
   --error-fondo: #3a201b;
   --peligro: #ec7a64;
   --sombra: none;
@@ -81,26 +81,28 @@ body {
 button, input, textarea, select { font: inherit; color: inherit; }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
+/* Cabecera común de Seminarium: banda granate con filete de oro */
+.banda { background: linear-gradient(135deg, #5d1420, #7b1e2b); color: #fff; border-bottom: 3px solid #b48a3c; margin-bottom: 14px; }
 .cabecera {
-  padding: calc(18px + env(safe-area-inset-top)) 20px 6px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
   max-width: 640px; margin: 0 auto;
 }
-.cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .acciones-cabecera { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
 .btn-tema {
   width: 40px; height: 40px; border-radius: 999px; border: 0; cursor: pointer;
-  display: grid; place-items: center; background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra), inset 0 0 0 1px var(--linea);
+  display: grid; place-items: center; background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45);
 }
+a.btn-tema { text-decoration: none; }
 .btn-tema svg { width: 20px; height: 20px; }
 .btn-tema .luna { display: none; }
 :root[data-tema-efectivo=oscuro] .btn-tema .sol { display: none; }
 :root[data-tema-efectivo=oscuro] .btn-tema .luna { display: block; }
-.cabecera h1 { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-.cabecera h1 span { color: var(--acento); }
+.cabecera h1 { margin: 0; font: 600 1.7rem/1.05 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; letter-spacing: .02em; }
 .marca { display: flex; align-items: center; gap: 12px; }
-.logo { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 4px 10px rgb(31 98 209 / .35)); transition: transform .2s cubic-bezier(.2,1.4,.4,1); }
+.logo { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 3px 8px rgb(0 0 0 / .3)); transition: transform .2s cubic-bezier(.2,1.4,.4,1); }
 .logo:active { transform: rotate(-8deg) scale(.92); }
-.sub { margin: 2px 0 0; color: var(--suave); font-size: .95rem; }
+.sub { margin: 2px 0 0; color: rgb(255 255 255 / .85); font-size: .9rem; }
 
 main { max-width: 640px; margin: 0 auto; padding: 8px 16px; }
 .vista { display: none; }
@@ -371,7 +373,7 @@ dialog.hoja { overflow-y: auto; }
 /* ---------- Pantalla de arranque ---------- */
 .arranque {
   position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 4px;
-  background: radial-gradient(circle at 50% 38%, #2b66c9 0%, #163f8f 62%, #0f2d6b 100%);
+  background: radial-gradient(circle at 50% 38%, #9a2b3c 0%, #5d1420 62%, #3a0c14 100%);
   color: #fff; overflow: hidden;
   animation: arranque-fuera .5s ease 1.55s forwards;
 }
@@ -390,7 +392,7 @@ html[data-arranque=no] .arranque { display: none; }
 .arranque-nombre { position: relative; margin: 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; }
 .arranque-nombre span { display: inline-block; animation: sube .55s cubic-bezier(.2,.8,.2,1) both; }
 .arranque-nombre span:first-child { animation-delay: .55s; }
-.arranque-nombre span:last-child { animation-delay: .7s; color: #f4c34f; }
+.arranque-nombre span:last-child { animation-delay: .7s; color: #d9b56a; }
 .arranque-lema { position: relative; margin: 0; opacity: .8; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; font-weight: 600; animation: sube .55s ease .95s both; }
 
 @keyframes logo-entra { from { opacity: 0; transform: scale(.35) rotate(-14deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
