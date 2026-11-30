@@ -59,6 +59,6 @@ GitHub Pages publica la rama `main` (**Settings → Pages → Deploy from a bran
 | `google-script.gs` | El script que se pega en la hoja (la app pone la clave al copiarlo) |
 | `excel.js` | Crea el fichero Excel de **Ajustes → Descargar Excel** |
 | `sw.js` | Permite usarla sin conexión. Si cambias algún fichero, sube el número de `VERSION` |
-| `manifest.webmanifest`, `icono*` | Nombre e icono al instalarla. `icono.svg` es el logo original; los PNG se generan a partir de él |
+| `manifest.webmanifest`, `icono*` | Nombre e icono al instalarla. Escudo oficial del Seminario con la insignia del camino; los PNG se generan con `node scripts/generar_iconos.js` |
 
 Para probarla en el ordenador: `python3 -m http.server` en esta carpeta y abrir http://localhost:8000.

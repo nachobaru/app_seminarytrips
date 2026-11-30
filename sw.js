@@ -1,7 +1,7 @@
 // Guarda la app en el móvil para que funcione sin conexión.
 // Al cambiar cualquier fichero, sube el número de VERSION.
-const VERSION = "st-4";
-const FICHEROS = ["./", "index.html", "estilo.css", "excel.js", "app.js", "nube.js", "google-script.gs", "manifest.webmanifest", "icono.svg", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "icono-32.png", "fuentes/eb-garamond-400.woff2", "fuentes/eb-garamond-600.woff2", "fuentes/eb-garamond-400-italic.woff2"];
+const VERSION = "st-5";
+const FICHEROS = ["./", "index.html", "estilo.css", "excel.js", "app.js", "nube.js", "google-script.gs", "manifest.webmanifest", "icono-180.png", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "icono-32.png", "fuentes/eb-garamond-400.woff2", "fuentes/eb-garamond-600.woff2", "fuentes/eb-garamond-400-italic.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHEROS)).then(() => self.skipWaiting()));
