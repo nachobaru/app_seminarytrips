@@ -766,16 +766,6 @@ irA("viajes");
 pintar();
 arrancado = true;
 
-// Pantalla de arranque: se quita sola al terminar su animación, y se salta tocándola
-const pantallaArranque = $("#arranque");
-if (pantallaArranque) {
-  const quitar = () => pantallaArranque.remove();
-  pantallaArranque.addEventListener("animationend", (e) => { if (e.animationName === "arranque-fuera") quitar(); });
-  pantallaArranque.addEventListener("click", () => pantallaArranque.classList.add("salta"));
-  if (sinMovimiento()) quitar();
-  setTimeout(quitar, 3000); // por si acaso
-}
-
 // Pide al navegador que no borre los datos si falta espacio
 navigator.storage?.persist?.();
 

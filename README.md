@@ -11,7 +11,7 @@ Aplicación para el móvil (Android) que lleva la cuenta de los viajes pastorale
 - **Hoja de Google:** todo se guarda solo en una hoja de cálculo de tu Google Drive.
 - **Ajustes:** tu nombre (para la firma), el correo de administración, el precio por kilómetro y los datos para el cobro (titular de la cuenta e IBAN). El IBAN se comprueba al escribirlo, por si te equivocas en algún número. Modo claro u oscuro con el botón de arriba.
 
-El logo es una **Cruz de la Victoria** (la de Asturias y Oviedo) de la que sale un camino: la cruz y el trayecto. Al abrir la app aparece una breve pantalla de arranque, los importes cuentan hasta su cifra y las listas y ventanas entran con suavidad. Si el móvil tiene activada la opción de reducir movimiento, la app no anima nada.
+El logo es una **Cruz de la Victoria** (la de Asturias y Oviedo) de la que sale un camino: la cruz y el trayecto. Los importes cuentan hasta su cifra y las listas y ventanas entran con suavidad. Si el móvil tiene activada la opción de reducir movimiento, la app no anima nada.
 
 Es una aplicación web instalable (PWA): no hace falta Play Store, ocupa muy poco y funciona sin conexión.
 
