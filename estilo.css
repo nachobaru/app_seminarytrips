@@ -378,36 +378,6 @@ dialog.hoja { overflow-y: auto; }
    Animaciones
    ========================================================= */
 
-/* ---------- Pantalla de arranque ---------- */
-.arranque {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 4px;
-  background: radial-gradient(circle at 50% 38%, #9a2b3c 0%, #5d1420 62%, #3a0c14 100%);
-  color: #fff; overflow: hidden;
-  animation: arranque-fuera .5s ease 1.55s forwards;
-}
-.arranque.salta { animation: arranque-fuera .25s ease 0s forwards; }
-html[data-arranque=no] .arranque { display: none; }
-.arranque::before {
-  content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; left: 50%; top: 38%;
-  translate: -50% -50%; background: radial-gradient(circle, rgb(255 255 255 / .28), transparent 66%);
-  animation: brillo 1.6s ease-out .15s both;
-}
-.arranque-logo {
-  position: relative; width: 132px; height: 132px; margin-bottom: 14px; border-radius: 30px;
-  filter: drop-shadow(0 18px 36px rgb(0 0 0 / .4));
-  animation: logo-entra .85s cubic-bezier(.2,1.5,.4,1) .12s both;
-}
-.arranque-nombre { position: relative; margin: 0; font: 600 2.4rem/1.1 "EB Garamond", Georgia, serif; letter-spacing: .02em; }
-.arranque-nombre span { display: inline-block; animation: sube .55s cubic-bezier(.2,.8,.2,1) both; }
-.arranque-nombre span:first-child { animation-delay: .55s; }
-.arranque-nombre span:last-child { animation-delay: .7s; }
-.arranque-lema { position: relative; margin: 0; opacity: .8; color: #e7c983; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; font-weight: 600; animation: sube .55s ease .95s both; }
-
-@keyframes logo-entra { from { opacity: 0; transform: scale(.35) rotate(-14deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes brillo { from { opacity: 0; scale: .4; } 45% { opacity: 1; } to { opacity: .55; scale: 1.25; } }
-@keyframes sube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes arranque-fuera { to { opacity: 0; visibility: hidden; transform: scale(1.06); } }
-
 /* ---------- Listas ---------- */
 .lista-anima :is(.mes, .viaje, .liq, .resumen-lista) { animation: item-entra .4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
 @keyframes item-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -448,7 +418,6 @@ html.cambiando-tema .btn-tema svg { animation: gira .55s cubic-bezier(.2,1.3,.4,
     animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
   }
-  .arranque { display: none; }
 }
 
 /* Franja para volver a Seminarium (la misma en Liturgia y Trayectos) */

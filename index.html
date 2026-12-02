@@ -8,11 +8,6 @@
   <script>
     // Aplica el tema elegido antes de pintar, para que no parpadee
     try { const t = localStorage.getItem("seminarium.tema") || localStorage.getItem("kilometraje.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
-    // La pantalla de arranque solo se ve al abrir la app, no en cada recarga de la misma sesión
-    try {
-      if (sessionStorage.getItem("st.arranque") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.arranque = "no";
-      sessionStorage.setItem("st.arranque", "1");
-    } catch (e) {}
   </script>
   <title>Trayectos · Seminarium</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -22,13 +17,6 @@
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <!-- ============ PANTALLA DE ARRANQUE ============ -->
-  <div class="arranque" id="arranque" aria-hidden="true">
-    <img class="arranque-logo" src="icono-512.png" alt="" width="132" height="132">
-    <p class="arranque-nombre"><span>Trayectos</span></p>
-    <p class="arranque-lema">Viajes pastorales</p>
-  </div>
-
   <div class="banda"><a class="a-seminarium" href="../app_seminarium/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Seminarium</b></span></a><header class="cabecera">
     <div class="marca">
       <img class="logo" src="icono-192.png" alt="" width="44" height="44">
