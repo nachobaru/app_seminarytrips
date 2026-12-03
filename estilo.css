@@ -215,7 +215,7 @@ main { max-width: 640px; margin: 0 auto; padding: 8px 16px; }
 .opcional { font-weight: 400; }
 .subtitulo { margin: 22px 0 2px; font-size: 1rem; padding-top: 18px; border-top: 1px solid var(--linea); }
 .formulario .subtitulo + .nota { margin: 0 0 14px; }
-.nota-campo { display: block; margin-top: 6px; font-weight: 500; font-size: .84rem; color: var(--acento); }
+.nota-campo { display: block; margin-top: 6px; font-weight: 500; font-size: .84rem; color: var(--tinta); }
 .nota-campo:empty { display: none; }
 .nota-campo.mal { color: var(--peligro); }
 input[name=iban] { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
@@ -254,7 +254,7 @@ dialog h2 { margin: 0 0 16px; font-size: 1.3rem; }
 .lista-check input { width: 20px; height: 20px; accent-color: var(--acento); flex: none; }
 .lista-check .info span { font-size: .82rem; }
 .total-pedir { margin-top: 12px; padding: 12px 14px; background: var(--acento-claro); border-radius: 14px; font-variant-numeric: tabular-nums; }
-.total-pedir b { font-size: 1.3rem; color: var(--acento); }
+.total-pedir b { font-size: 1.3rem; color: var(--tinta); }
 
 /* ---------- Barra inferior y botón + ---------- */
 .barra {
@@ -374,9 +374,9 @@ dialog.hoja { overflow-y: auto; }
 .dos-columnas[hidden] { display: none; }
 
 .caja-ayuda { background: var(--acento-claro); border-radius: 14px; padding: 12px 14px; font-size: .92rem; line-height: 1.45; margin: 4px 0 10px; }
-.caja-ayuda b:first-child { display: block; color: var(--acento); margin-bottom: 2px; }
+.caja-ayuda b:first-child { display: block; color: var(--tinta); margin-bottom: 2px; }
 .ya-configurada { margin: 4px 0 14px; font-size: .92rem; }
-.ya-configurada summary { cursor: pointer; color: var(--acento); font-weight: 650; padding: 6px 0; }
+.ya-configurada summary { cursor: pointer; color: var(--tinta); font-weight: 650; padding: 6px 0; }
 .ya-configurada code { font-size: .85em; background: var(--acento-claro); padding: 1px 5px; border-radius: 6px; }
 
 /* =========================================================
