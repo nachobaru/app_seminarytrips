@@ -744,7 +744,9 @@ function aplicarTema() {
   const elegido = document.documentElement.dataset.tema; // "claro", "oscuro" o sin elegir (sigue al móvil)
   const efectivo = elegido || (temaOscuroMovil.matches ? "oscuro" : "claro");
   document.documentElement.dataset.temaEfectivo = efectivo;
-  document.querySelector('meta[name="theme-color"]').content = efectivo === "oscuro" ? "#4a1019" : "#7b1e2b";
+  // La barra del navegador: granate (o el color elegido en Seminarium), más oscura en modo oscuro
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue("--barra-movil").trim() || (efectivo === "oscuro" ? "#4a1019" : "#7b1e2b");
   $("#btn-tema").setAttribute("aria-label", efectivo === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
 }
 $("#btn-tema").addEventListener("click", () => {

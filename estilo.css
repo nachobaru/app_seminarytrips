@@ -25,6 +25,9 @@
   --peligro: #b9402e;
   --sombra: 0 1px 2px rgb(60 40 20 / .06), 0 4px 16px rgb(60 40 20 / .07);
   --sombra-acento: rgb(93 20 32 / .28);
+  --cab-a: #5d1420;
+  --cab-b: #7b1e2b;
+  --barra-movil: #7b1e2b;
   --velo: rgb(30 15 10 / .45);
   color-scheme: light;
   --radio: 18px;
@@ -49,6 +52,7 @@
   --peligro: #ec7a64;
   --sombra: none;
   --sombra-acento: rgb(0 0 0 / .35);
+  --barra-movil: #4a1019;
   --velo: rgb(0 0 0 / .6);
   color-scheme: dark;
   }
@@ -71,6 +75,7 @@
   --peligro: #ec7a64;
   --sombra: none;
   --sombra-acento: rgb(0 0 0 / .35);
+  --barra-movil: #4a1019;
   --velo: rgb(0 0 0 / .6);
   color-scheme: dark;
 }
@@ -90,7 +95,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* Cabecera común de Seminarium: banda granate con filete de oro */
-.banda { background: linear-gradient(135deg, #5d1420, #7b1e2b); color: #fff; border-bottom: 3px solid #b48a3c; margin-bottom: 14px; }
+.banda { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); color: #fff; border-bottom: 3px solid #b48a3c; margin-bottom: 14px; }
 .cabecera {
   padding: 12px 16px 14px;
   max-width: 640px; margin: 0 auto;
@@ -428,3 +433,21 @@ html.cambiando-tema .btn-tema svg { animation: gira .55s cubic-bezier(.2,1.3,.4,
 .a-seminarium svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .a-seminarium:hover, .a-seminarium:active { background: rgb(0 0 0 / .32); }
 .logo { box-shadow: 0 0 0 1.5px rgb(231 201 131 / .6); border-radius: 11px; }
+
+/* ---------- Color de la app: Granate (por defecto), Azul o Verde, siempre con el oro ----------
+   Se elige en Ajustes de Seminarium y se guarda en «seminarium.paleta» (atributo data-paleta en <html>). Los mismos
+   tonos que en Seminarium y Liturgia. Los oscuros llevan más especificidad para ganar al claro. */
+:root[data-paleta=azul] { --acento: #3446b0; --acento-osc: #26338a; --acento-claro: #e9ecfb; --boton: #3446b0;
+  --grad-1: #4152c4; --grad-2: #26338a; --sombra-acento: rgb(38 51 138 / .28); --cab-a: #26338a; --cab-b: #3446b0; --barra-movil: #3446b0; }
+:root[data-paleta=verde] { --acento: #2f802b; --acento-osc: #23621f; --acento-claro: #f0f7ee; --boton: #2f802b;
+  --grad-1: #2f802b; --grad-2: #23621f; --sombra-acento: rgb(35 98 31 / .28); --cab-a: #23621f; --cab-b: #2f802b; --barra-movil: #2f802b; }
+@media (prefers-color-scheme: dark) {
+  :root[data-paleta=azul]:not([data-tema=claro]) { --acento: #8f9cf0; --acento-osc: #3446b0; --acento-claro: #20243a; --boton: #3446b0;
+    --grad-1: #3446b0; --grad-2: #1c2668; --sombra-acento: rgb(0 0 0 / .35); --barra-movil: #1c2668; }
+  :root[data-paleta=verde]:not([data-tema=claro]) { --acento: #6dba67; --acento-osc: #2f802b; --acento-claro: #1d2a1b; --boton: #2f802b;
+    --grad-1: #2f802b; --grad-2: #1a4a17; --sombra-acento: rgb(0 0 0 / .35); --barra-movil: #1a4a17; }
+}
+:root[data-paleta=azul][data-tema=oscuro] { --acento: #8f9cf0; --acento-osc: #3446b0; --acento-claro: #20243a; --boton: #3446b0;
+  --grad-1: #3446b0; --grad-2: #1c2668; --sombra-acento: rgb(0 0 0 / .35); --barra-movil: #1c2668; }
+:root[data-paleta=verde][data-tema=oscuro] { --acento: #6dba67; --acento-osc: #2f802b; --acento-claro: #1d2a1b; --boton: #2f802b;
+  --grad-1: #2f802b; --grad-2: #1a4a17; --sombra-acento: rgb(0 0 0 / .35); --barra-movil: #1a4a17; }

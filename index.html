@@ -8,6 +8,8 @@
   <script>
     // Aplica el tema elegido antes de pintar, para que no parpadee
     try { const t = localStorage.getItem("seminarium.tema") || localStorage.getItem("kilometraje.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+    // Color elegido en Ajustes de Seminarium (Granate, Azul o Verde)
+    try { const p = localStorage.getItem("seminarium.paleta"); if (p === "azul" || p === "verde") document.documentElement.dataset.paleta = p; } catch (e) {}
   </script>
   <title>Trayectos · Seminarium</title>
   <link rel="manifest" href="manifest.webmanifest">
