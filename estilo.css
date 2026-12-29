@@ -35,11 +35,11 @@
 /* Tema oscuro: automático según el móvil, salvo que se elija otro con el botón */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema=claro]) {
-  --fondo: #17110f;
-  --superficie: #221a17;
-  --tinta: #efe6da;
-  --suave: #b3a493;
-  --linea: #3a2e28;
+  --fondo: #121212;
+  --superficie: #1c1c1c;
+  --tinta: #ececec;
+  --suave: #aaaaaa;
+  --linea: #2e2e2e;
   --acento: #e08a97;
   --acento-osc: #7b1e2b;
   --acento-claro: #3a2024;
@@ -58,11 +58,11 @@
   }
 }
 :root[data-tema=oscuro] {
-  --fondo: #17110f;
-  --superficie: #221a17;
-  --tinta: #efe6da;
-  --suave: #b3a493;
-  --linea: #3a2e28;
+  --fondo: #121212;
+  --superficie: #1c1c1c;
+  --tinta: #ececec;
+  --suave: #aaaaaa;
+  --linea: #2e2e2e;
   --acento: #e08a97;
   --acento-osc: #7b1e2b;
   --acento-claro: #3a2024;
